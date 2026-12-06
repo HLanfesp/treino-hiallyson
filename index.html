@@ -98,6 +98,11 @@
   .cal .day.trans{background:var(--trans);color:var(--primary)}
   .cal .day .ic{font-size:9px;line-height:1}
   .cal .day.hol:before{content:"🎄";position:absolute;top:0;left:2px;font-size:8px}
+  .pick{margin-top:12px}
+  .pick .t{font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:.06em;margin:0 2px 6px}
+  .pick .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .pick button{border:none;color:#fff;border-radius:13px;padding:11px 10px;text-align:left;font-size:13px;font-weight:700;cursor:pointer;line-height:1.25}
+  .pick button small{display:block;font-weight:500;opacity:.85;font-size:11px;margin-top:2px}
   .cardio{font-size:12.5px;margin-top:10px;background:var(--surface);border-radius:13px;padding:10px 13px;box-shadow:0 3px 12px rgba(16,38,59,.07);color:var(--primary-deep)}
   .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:var(--muted);margin-top:10px}
   .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -167,6 +172,7 @@
 
   <button class="btn" id="startBtn" style="margin-top:14px" onclick="openToday()">Iniciar treino de hoje →</button>
   <div class="cardio" id="homeCardio"></div>
+  <div class="pick"><div class="t" id="pickTitle">Escolher treino</div><div class="g" id="pickList"></div></div>
 
   <div class="stat-grid">
     <div class="stat"><span class="ico">🔥</span><div class="v" id="stStreak">0</div><div class="l">Sequência (dias)</div></div>
@@ -590,9 +596,25 @@ function renderHome(){
     document.getElementById('homeSub').textContent = 'Hoje é dia de descanso 🌙';
     document.getElementById('startBtn').style.display='none';
   }
+  renderPick(wid);
   renderWeekSel();
   renderStats();
   renderCal();
+}
+// Qualquer treino, em qualquer dia: troca de dia, feriado, fim de semana, transição ou viagem.
+function renderPick(todayWid){
+  const el=document.getElementById('pickList');el.innerHTML='';
+  const t=todayStr(), d=getData();
+  document.getElementById('pickTitle').textContent=todayWid?'Ou escolha outro treino para hoje':'Escolher um treino para hoje';
+  Object.keys(PLAN).forEach(k=>{
+    if(k===todayWid)return;
+    const s=d.sessions.find(x=>x.workoutId===k&&x.date===t);
+    const b=document.createElement('button');
+    b.style.background=`var(--${PLAN[k].color})`;
+    b.innerHTML=`${s&&s.finished?'✅ ':(s?'▶️ ':'')}${PLAN[k].name}<small>${dayName(k)}</small>`;
+    b.onclick=()=>startWorkout(k);
+    el.appendChild(b);
+  });
 }
 function renderWeekSel(){
   const el=document.getElementById('weekSel');el.innerHTML='';
@@ -692,7 +714,7 @@ function renderWorkout(){
   document.getElementById('wWeek').textContent=w.label+' · '+w.sub;
   document.getElementById('wHero').style.background=`linear-gradient(135deg, var(--${P.color}), var(--primary-dark))`;
   // Na visualização (dia tocado no calendário), permite trocar: fazer este treino hoje.
-  document.getElementById('doTodayBtn').style.display=(state.preview&&phaseOf(todayStr())==='block')?'block':'none';
+  document.getElementById('doTodayBtn').style.display=state.preview?'block':'none';
   const list=document.getElementById('exList');list.innerHTML='';
   P.blocks.forEach(b=>{
     const lab=document.createElement('div');lab.className='blocklabel';lab.textContent=b.label;list.appendChild(lab);
