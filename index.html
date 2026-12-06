@@ -242,6 +242,7 @@
 <!-- ===== SETTINGS ===== -->
 <div class="screen" id="Set">
   <h1 style="font-size:22px;margin:4px 2px 10px">⚙️ Ajustes</h1>
+  <div class="muted" style="font-size:11px;margin:-6px 2px 4px">Versão <span id="appVer"></span></div>
   <div class="card">
     <h3>⏱️ Tempo de descanso</h3>
     <div class="seg">
@@ -1045,6 +1046,23 @@ let toastT;function toast(m){const t=document.getElementById('toast');t.textCont
 /* ---------- INIT ---------- */
 renderHome();
 resumeRest();
+
+/* ---------- ATUALIZAÇÃO AUTOMÁTICA ----------
+   O GitHub Pages deixa o celular guardar a página por até 10 min e o app na tela de início
+   não recarrega sozinho. Ao abrir/voltar ao app, busca a versão publicada (sem cache) e,
+   se mudou, recarrega. Não interrompe treino em andamento. */
+const APP_VERSION='2026-12-06c';
+document.getElementById('appVer').textContent=APP_VERSION;
+async function checkUpdate(){
+  if(state.screen==='Workout')return;
+  try{
+    const r=await fetch(location.pathname+'?nc='+Date.now(),{cache:'no-store'});
+    const m=(await r.text()).match(/const APP_VERSION='([^']+)'/);
+    if(m&&m[1]!==APP_VERSION){toast('Atualizando o app…');setTimeout(()=>location.replace(location.pathname+'?v='+m[1]),600);}
+  }catch(e){}
+}
+checkUpdate();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate();});
 </script>
 </body>
 </html>
