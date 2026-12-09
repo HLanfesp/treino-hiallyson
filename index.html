@@ -63,7 +63,7 @@
   .cal .day{aspect-ratio:1;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;background:var(--surface-2);color:var(--muted);font-weight:600;position:relative}
   .cal .day.train{color:#fff}
   .cal .day.d1{background:var(--d1)}.cal .day.d2{background:var(--d2)}.cal .day.d3{background:var(--d3)}
-  .cal .day.d4{background:var(--d4)}.cal .day.d5{background:var(--d5)}.cal .day.d6{background:var(--d6)}
+  .cal .day.d4{background:var(--d4)}.cal .day.d5{background:var(--d5)}.cal .day.d6{background:var(--d6)}.cal .day.t1,.cal .day.t2{background:var(--d6)}
   .cal .day.today{outline:2px solid #fff;outline-offset:1px}
   .cal .day.done:after{content:"✓";position:absolute;bottom:1px;right:4px;font-size:9px;color:#fff;font-weight:900}
   .cal .day .n{font-size:12px}
@@ -302,7 +302,7 @@
 
 /* ---------- CICLO ATUAL (config reutilizável) ---------- */
 // Dezembro/2026 · Bloco 1 de hipertrofia pós-prova.
-// 07–10/12 transição (exame ter 08; qua e qui academia livre, sem planilha) · 11–20/12 Argentina (sem treino).
+// 07–10/12 transição (exame ter 08; qua 09 e qui 10 com treinos leves t1/t2) · 11–20/12 Argentina (sem treino).
 // O bloco começa em 21/12: S1 adaptação (carga manual) → S2 volume +2,5% → S3 choque +5% → S4 deload.
 const MONTH = {
   key: '2026-12', year: 2026, month: 11 /*0-idx: dezembro*/, label: 'Dezembro 2026 · Bloco 1',
@@ -319,6 +319,8 @@ const BASE_WEEK = 'S1';
 const PAST_DELOADS = [['2026-10-12','2026-10-18'],['2026-10-26','2026-11-01'],['2026-11-23','2026-12-06']];
 // Antes do bloco: transição e viagem (o calendário mostra, mas não há treino planejado).
 const TRANSITION = { start:'2026-12-07', end:'2026-12-10', label:'Transição · academia livre e leve' };
+// Treinos leves pós-prova dentro da transição (RIR 3, ~70% da carga). Códigos próprios (t…) → não mexem na base do Bloco 1.
+const TRANS_DAYS = { '2026-12-09':'t1', '2026-12-10':'t2' };
 const TRIP = { start:'2026-12-11', end:'2026-12-20', label:'✈️ Argentina · sem treino' };
 const HOLIDAYS = { '2026-12-24':'Véspera de Natal', '2026-12-25':'Natal', '2026-12-31':'Réveillon', '2027-01-01':'Ano-novo' };
 
@@ -463,6 +465,48 @@ const PLAN = {
     ]}
   ]}
 };
+// Transição pós-prova (09 e 10/12): leve, sem falha. Glúteo: dor >3/10, corta o exercício.
+PLAN.t1={ name:'Transição A · Inferior leve', muscles:'Glúteos · Posterior · Quadríceps · Core', color:'d6', trans:true,
+  cardio:'Sem endurance hoje', blocks:[
+  { label:'🍑 Ativação de glúteo · mini band', ex:[
+    ex('tclam','Abertura de quadril deitado (concha)','Elástico','Glúteos',2,'15','Cada lado · mini band acima dos joelhos',30),
+    ex('tband','Caminhada lateral','Elástico','Glúteos',2,'12','12 passos para cada lado · joelhos levemente flexionados',45),
+  ]},
+  { label:'🦵 Quadríceps e posterior · halteres', ex:[
+    ex('tgob','Agachamento goblet','Halter','Quadríceps',3,'10','~70% do habitual · descida em 3s · RIR 3',75),
+    ex('trdl','Terra romeno com halteres','Halteres','Posterior',3,'10','Coluna neutra · quadril para trás',75),
+    ex('tponte','Ponte de glúteo','Peso corporal','Glúteos',3,'12','Segure 2s em cima',60),
+    ex('tafun','Afundo reverso','Halteres','Quadríceps',2,'8','Cada perna',60),
+  ]},
+  { label:'🦶 Panturrilha', ex:[
+    ex('tpant','Panturrilha unilateral no degrau','Degrau','Panturrilha',3,'12','Cada perna · descida lenta',45),
+  ]},
+  { label:'🧱 Core · colchonete', ex:[
+    ex('tdead','Dead bug','Peso corporal','Core',3,'10','Lombar colada no chão',45),
+    ex('tplat','Prancha lateral','Peso corporal','Core',2,'30s','Cada lado',30),
+  ]}
+]};
+PLAN.t2={ name:'Transição B · Superior leve', muscles:'Peito · Costas · Ombros · Braços · Core', color:'d6', trans:true,
+  cardio:'🚴 Bike regenerativo 46′ no Garmin (antes ou em outro horário)', blocks:[
+  { label:'🏔️ Aquecimento de ombro', ex:[
+    ex('trot','Rotação externa com elástico','Elástico','Ombros',2,'15','Cada braço · cotovelo colado, 90°',45),
+  ]},
+  { label:'💪 Empurrar e puxar', ex:[
+    ex('tsup','Supino reto com halteres','Halteres','Peito',3,'10','~70% do habitual · RIR 3',75),
+    ex('tpux','Puxada frontal','Máquina','Costas',3,'10','Peito alto, cotovelo para o bolso',75),
+    ex('trem','Remada apoiada no banco inclinado','Halteres','Costas',3,'10','Aperte as escápulas no fim',75),
+    ex('tdes','Desenvolvimento com halteres sentado','Halteres','Ombros',2,'10','',60),
+    ex('tface','Face pull','Cabo','Ombros',2,'15','Corda, cotovelos na altura dos ombros',45),
+  ]},
+  { label:'💪 Braços', ex:[
+    ex('tmart','Rosca martelo','Halteres','Bíceps',2,'12','',45),
+    ex('ttri','Tríceps corda','Cabo','Tríceps',2,'12','',45),
+  ]},
+  { label:'🧱 Core', ex:[
+    ex('tpran','Prancha abdominal','Peso corporal','Core',3,'40s','Corpo rígido',30),
+  ]}
+]};
+function widFor(ds,dow){const ph=phaseOf(ds);if(ph==='block')return SCHEDULE[dow]||null;if(ph==='trans')return TRANS_DAYS[ds]||null;return null;}
 function ex(id,name,equip,muscle,sets,reps,notes,rest){return {id,name,equip,muscle,sets,reps,notes:notes||'',rest};}
 
 // Metas de séries semanais por músculo. Prioridades ⭐ = peito, costas e ombros.
@@ -583,11 +627,11 @@ function renderHome(){
   const w=weekObj(state.week);
   const dow=new Date().getDay();
   const ph=phaseOf(todayStr());
-  const wid=(ph==='block')?SCHEDULE[dow]:null;
+  const wid=widFor(todayStr(),dow);
   const hol=HOLIDAYS[todayStr()];
   document.getElementById('homeWeek').textContent = w.label + ' · ' + w.sub;
   document.getElementById('homeCardio').textContent = ph==='block' ? 'Endurance de hoje: '+CARDIO[dow] : (ph==='post' ? 'Bloco 1 encerrado · aguarde o próximo ciclo' : 'Bloco começa na segunda, 21/12 · S1 com carga manual');
-  if(ph==='trip'||ph==='trans'||ph==='pre'){
+  if(!wid&&(ph==='trip'||ph==='trans'||ph==='pre')){
     document.getElementById('homeSub').textContent = ph==='trip' ? TRIP.label+' · boa viagem! 🇦🇷' : (ph==='trans' ? TRANSITION.label+' · sem planilha 😉' : 'Descanso antes do bloco');
     document.getElementById('startBtn').style.display='none';
   } else if(wid){
@@ -610,6 +654,7 @@ function renderPick(todayWid){
   document.getElementById('pickTitle').textContent=todayWid?'Ou escolha outro treino para hoje':'Escolher um treino para hoje';
   Object.keys(PLAN).forEach(k=>{
     if(k===todayWid)return;
+    if(PLAN[k].trans&&phaseOf(t)!=='trans')return;
     const s=d.sessions.find(x=>x.workoutId===k&&x.date===t);
     const b=document.createElement('button');
     b.innerHTML=`${s&&s.finished?'✅ ':(s?'▶️ ':'')}${PLAN[k].name}<small>${dayName(k)}</small>`;
@@ -666,7 +711,7 @@ function renderCal(){
     const dow=cur.getDay();
     const ds=dateStr(cur);
     const ph=phaseOf(ds);
-    const wid=ph==='block'?SCHEDULE[dow]:null;
+    const wid=widFor(ds,dow);
     const cell=document.createElement('div');
     cell.className='day'+(wid?' train '+wid:'')+(OPTIONAL_DAYS.includes(wid)?' opt':'')+(ph==='trip'?' trip':'')+(ph==='trans'?' trans':'')+(HOLIDAYS[ds]?' hol':'');
     if(ds===todayStr())cell.className+=' today';
@@ -681,6 +726,8 @@ function renderCal(){
 /* ---------- WORKOUT ---------- */
 function openToday(){state.preview=false;
   const ph=phaseOf(todayStr());
+  const tw=widFor(todayStr(),new Date().getDay());
+  if(ph==='trans'&&tw){startWorkout(tw);return;}
   if(ph!=='block'){show('Home');toast(ph==='trip'?'Viagem: sem treino ✈️':(ph==='post'?'Bloco 1 encerrado':'O bloco começa em 21/12 · hoje é livre'));return;}
   const wid=SCHEDULE[new Date().getDay()];
   if(!wid){show('Home');toast('Fim de semana: endurance leve 🚴🏃 — '+CARDIO[new Date().getDay()]);return;}
@@ -708,11 +755,11 @@ function startWorkout(wid,ds){
 }
 function renderWorkout(){
   const wid=state.workoutId, P=PLAN[wid], w=weekObj(state.session.weekKey)||weekObj(currentWeekKey());
-  document.getElementById('wDay').textContent=(state.preview?'👀 Só visualização · '+state.session.date.split('-').reverse().slice(0,2).join('/')+' · ':'')+dayName(wid)+' · '+w.rir;
+  document.getElementById('wDay').textContent=(state.preview?'👀 Só visualização · '+state.session.date.split('-').reverse().slice(0,2).join('/')+' · ':'')+dayName(wid)+' · '+(P.trans?'RIR 3 · sem falha':w.rir);
   document.getElementById('wTitle').textContent=P.name;
   const _dow=new Date(state.session.date+'T12:00:00').getDay();
-  document.getElementById('wMuscles').textContent=P.muscles+(CARDIO[_dow]?' · '+CARDIO[_dow]:'');
-  document.getElementById('wWeek').textContent=w.label+' · '+w.sub;
+  document.getElementById('wMuscles').textContent=P.muscles+(P.trans?' · '+P.cardio:(CARDIO[_dow]?' · '+CARDIO[_dow]:''));
+  document.getElementById('wWeek').textContent=P.trans?TRANSITION.label+' · pós-prova':w.label+' · '+w.sub;
   document.getElementById('wHero').style.background=`linear-gradient(135deg, var(--${P.color}), var(--primary-dark))`;
   // Na visualização (dia tocado no calendário), permite trocar: fazer este treino hoje.
   document.getElementById('doTodayBtn').style.display=state.preview?'block':'none';
@@ -723,7 +770,7 @@ function renderWorkout(){
   });
   updateProg();
 }
-function dayName(wid){return {d1:'Dia 1 · Seg',d2:'Dia 2 · Ter',d3:'Dia 3 · Qua',d4:'Dia 4 · Qui',d5:'Dia 5 · Sex'}[wid]||wid;}
+function dayName(wid){return {d1:'Dia 1 · Seg',d2:'Dia 2 · Ter',d3:'Dia 3 · Qua',d4:'Dia 4 · Qui',d5:'Dia 5 · Sex',t1:'Transição · Qua 09/12',t2:'Transição · Qui 10/12'}[wid]||wid;}
 function exCard(e){
   const log=state.session.seriesLog[e.id]||{};
   const wrap=document.createElement('div');wrap.className='ex';wrap.id='ex_'+e.id;
@@ -1051,7 +1098,7 @@ resumeRest();
    O GitHub Pages deixa o celular guardar a página por até 10 min e o app na tela de início
    não recarrega sozinho. Ao abrir/voltar ao app, busca a versão publicada (sem cache) e,
    se mudou, recarrega. Não interrompe treino em andamento. */
-const APP_VERSION='2026-12-06c';
+const APP_VERSION='2026-12-08a';
 document.getElementById('appVer').textContent=APP_VERSION;
 async function checkUpdate(){
   if(state.screen==='Workout')return;
