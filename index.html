@@ -315,18 +315,18 @@
 /* ---------- CICLO ATUAL (config reutilizável) ---------- */
 // Dezembro/2026 · Bloco 1 de hipertrofia pós-prova.
 // 07–10/12 transição (exame ter 08; qua 09 e qui 10 com treinos leves t1/t2) · 11–20/12 Argentina (sem treino).
-// O bloco começa em 21/12: S1 adaptação (carga manual) → S2 volume +2,5% → S3 choque +5% → S4 deload.
+// O bloco começa em 21/12: M1 adaptação (carga manual) → M2 volume +2,5% → M3 choque +5% → M4 deload.
 const MONTH = {
   key: '2026-12', year: 2026, month: 11 /*0-idx: dezembro*/, label: 'Dezembro 2026 · Bloco 1',
   calStart: '2026-12-07',   // o calendário mostra a transição e a viagem antes do bloco
   weeks: [
-    { key:'S1', label:'S1 · 21–27/Dez', sub:'Adaptação · carga manual', mode:'manual', rir:'RIR 2–3 · sem técnicas', start:'2026-12-21', end:'2026-12-27' },
-    { key:'S2', label:'S2 · 28/Dez–03/Jan', sub:'Volume +2,5% · técnicas 🔥', mode:'progress', factor:1.025, rir:'RIR 1–2 · drop/rest-pause na última', start:'2026-12-28', end:'2027-01-03' },
-    { key:'S3', label:'S3 · 04–10/Jan', sub:'Choque +5% · técnicas 🔥', mode:'progress', factor:1.05, rir:'RIR 0–1 · última série até a falha', start:'2027-01-04', end:'2027-01-10' },
-    { key:'S4', label:'S4 · 11–17/Jan', sub:'DELOAD · −40% séries · −20% carga', mode:'deload', factor:0.8, rir:'RIR 3–4 · sem técnicas', start:'2027-01-11', end:'2027-01-17', deload:true }
+    { key:'M1', label:'M1 · 21–27/Dez', sub:'Adaptação · carga manual', mode:'manual', rir:'RIR 2–3 · sem técnicas', start:'2026-12-21', end:'2026-12-27' },
+    { key:'M2', label:'M2 · 28/Dez–03/Jan', sub:'Volume +2,5% · técnicas 🔥', mode:'progress', factor:1.025, rir:'RIR 1–2 · drop/rest-pause na última', start:'2026-12-28', end:'2027-01-03' },
+    { key:'M3', label:'M3 · 04–10/Jan', sub:'Choque +5% · técnicas 🔥', mode:'progress', factor:1.05, rir:'RIR 0–1 · última série até a falha', start:'2027-01-04', end:'2027-01-10' },
+    { key:'M4', label:'M4 · 11–17/Jan', sub:'DELOAD · −40% séries · −20% carga', mode:'deload', factor:0.8, rir:'RIR 3–4 · sem técnicas', start:'2027-01-11', end:'2027-01-17', deload:true }
   ]
 };
-const BASE_WEEK = 'S1';
+const BASE_WEEK = 'M1';
 // Semanas leves de ciclos anteriores (só para colorir o gráfico de evolução): taper e semana da prova.
 const PAST_DELOADS = [['2026-10-12','2026-10-18'],['2026-10-26','2026-11-01'],['2026-11-23','2026-12-06']];
 // Antes do bloco: transição e viagem (o calendário mostra, mas não há treino planejado).
@@ -336,7 +336,7 @@ const TRANS_DAYS = { '2026-12-09':'t1', '2026-12-10':'t2' };
 const TRIP = { start:'2026-12-11', end:'2026-12-20', label:'✈️ Argentina · sem treino' };
 const HOLIDAYS = { '2026-12-24':'Véspera de Natal', '2026-12-25':'Natal', '2026-12-31':'Réveillon', '2027-01-01':'Ano-novo' };
 
-// Carga sugerida para a S1 (manual): ~85–90% do que você levantou em novembro, ajustada para 8–12 reps.
+// Carga sugerida para a M1 (manual): ~85–90% do que você levantou em novembro, ajustada para 8–12 reps.
 // Os códigos ps/in/pl são os mesmos do app de agosto a novembro → "Última vez" e os gráficos continuam.
 const START_KG = {
   ps1:55, ps3:18, ps4:12, cruz:10, ps5:10, ps6:25, tfp:20,
@@ -368,7 +368,7 @@ const CARDIO = {
 const PLAN = {
   d1:{ name:'Peito A & Tríceps', muscles:'Peito ⭐ · Ombro lateral ⭐ · Tríceps', color:'d1', blocks:[
     { label:'💪 Peito · principal', ex:[
-      ex('ps1','Supino reto com barra','Barra','Peito',4,'6–8','Aqueça: 2 séries leves (50% e 70%) · pausa de 1s no peito · ⏸️ Rest-pause na última (S2–S3)',120),
+      ex('ps1','Supino reto com barra','Barra','Peito',4,'6–8','Aqueça: 2 séries leves (50% e 70%) · pausa de 1s no peito · ⏸️ Rest-pause na última (M2–M3)',120),
     ]},
     { label:'🔗 Biset peito · halteres (mesmo banco 30°)', ex:[
       ex('ps3','A · Supino inclinado com halteres','Halteres','Peito',3,'8–10','Desça até alongar o peito, sem travar no topo',0),
@@ -379,7 +379,7 @@ const PLAN = {
       ex('ps10','B · Flexão com protração (push-up plus)','Peso corporal','Peito',3,'12–15','Ao lado da polia · no topo, afaste as escápulas (serrátil da braçada)',60),
     ]},
     { label:'🏔️ Ombro lateral', ex:[
-      ex('ps5','Elevação lateral','Halteres','Ombros',4,'12–15','Até 90°, sem impulso · 🔥 Drop-set na última (S2–S3)',60),
+      ex('ps5','Elevação lateral','Halteres','Ombros',4,'12–15','Até 90°, sem impulso · 🔥 Drop-set na última (M2–M3)',60),
     ]},
     { label:'🔗 Biset tríceps · polia', ex:[
       ex('ps6','A · Tríceps corda','Cabo','Tríceps',3,'10–12','Cotovelos colados · abra a corda no fim',0),
@@ -388,7 +388,7 @@ const PLAN = {
   ]},
   d2:{ name:'Pernas A · Quadríceps', muscles:'Quadríceps · Panturrilha · Core', color:'d2', blocks:[
     { label:'🦵 Quadríceps · principal', ex:[
-      ex('in1','Agachamento livre','Barra','Quadríceps',4,'6–8','Aqueça: 10 min de mobilidade + 2 séries leves · descida em 2s · nunca até a falha na S1',120),
+      ex('in1','Agachamento livre','Barra','Quadríceps',4,'6–8','Aqueça: 10 min de mobilidade + 2 séries leves · descida em 2s · nunca até a falha na M1',120),
     ]},
     { label:'🦵 Quadríceps · máquina', ex:[
       ex('in3','Leg press 45°','Máquina','Quadríceps',3,'10–12','Pés na largura dos ombros · não trave o joelho no topo',90),
@@ -398,7 +398,7 @@ const PLAN = {
       ex('goblet','B · Agachamento goblet','Halter','Quadríceps',3,'12','Halter junto ao peito · desça fundo',75),
     ]},
     { label:'🦵 Quadríceps · finalizador', ex:[
-      ex('in5','Cadeira extensora','Máquina','Quadríceps',3,'12–15','Segure 1s em cima · 🔥 Drop-set na última (S2–S3)',60),
+      ex('in5','Cadeira extensora','Máquina','Quadríceps',3,'12–15','Segure 1s em cima · 🔥 Drop-set na última (M2–M3)',60),
     ]},
     { label:'🦶 Panturrilha', ex:[
       ex('in7','Panturrilha em pé','Máquina','Panturrilha',4,'12–15','Amplitude máxima, pausa de 2s no topo',45),
@@ -410,7 +410,7 @@ const PLAN = {
   ]},
   d3:{ name:'Costas A & Bíceps', muscles:'Costas ⭐ · Ombro posterior ⭐ · Bíceps', color:'d3', blocks:[
     { label:'🔙 Costas · principal', ex:[
-      ex('pl1','Puxada frontal','Máquina','Costas',4,'6–8','Aqueça: 2 séries leves · peito alto, cotovelo para o bolso · meta do bloco: voltar aos 66 kg · 🔥 Drop-set na última (S2–S3)',120),
+      ex('pl1','Puxada frontal','Máquina','Costas',4,'6–8','Aqueça: 2 séries leves · peito alto, cotovelo para o bolso · meta do bloco: voltar aos 66 kg · 🔥 Drop-set na última (M2–M3)',120),
     ]},
     { label:'🔗 Biset costas · polia alta', ex:[
       ex('puxn','A · Puxada pegada neutra fechada','Máquina','Costas',3,'10–12','',0),
@@ -428,7 +428,7 @@ const PLAN = {
       ex('rinc','B · Rosca inclinada (banco 45°)','Halteres','Bíceps',3,'10–12','Braço alongado atrás do corpo',60),
     ]},
     { label:'💪 Bíceps · finalizador', ex:[
-      ex('pl7','Rosca martelo alternada','Halteres','Bíceps',2,'12','🔥 Drop-set na última (S2–S3)',45),
+      ex('pl7','Rosca martelo alternada','Halteres','Bíceps',2,'12','🔥 Drop-set na última (M2–M3)',45),
     ]}
   ]},
   d4:{ name:'Ombros 360° & Peito B', muscles:'Ombros ⭐ · Peito ⭐', color:'d4', blocks:[
@@ -437,7 +437,7 @@ const PLAN = {
     ]},
     { label:'🔗 Biset ombros · halteres', ex:[
       ex('arn','A · Desenvolvimento Arnold','Halteres','Ombros',3,'10–12','',0),
-      ex('elev2','B · Elevação lateral','Halteres','Ombros',3,'12–15','Carga leve · 🔥 Drop-set duplo na última (S2–S3)',60),
+      ex('elev2','B · Elevação lateral','Halteres','Ombros',3,'12–15','Carga leve · 🔥 Drop-set duplo na última (M2–M3)',60),
     ]},
     { label:'🔗 Biset ombro posterior · halteres e banco', ex:[
       ex('crinv','A · Crucifixo inverso com halteres','Halteres','Ombros',3,'15','Tronco inclinado no banco',0),
@@ -461,7 +461,7 @@ const PLAN = {
       ex('hip','Elevação pélvica (hip thrust)','Barra','Glúteos',3,'10','Segure 1s em cima · queixo para baixo',90),
     ]},
     { label:'🦵 Posterior e glúteo médio · máquinas', ex:[
-      ex('in6','Mesa flexora','Máquina','Posterior',3,'10–12','Excêntrico de 2s · 🔥 Drop-set na última (S2–S3)',60),
+      ex('in6','Mesa flexora','Máquina','Posterior',3,'10–12','Excêntrico de 2s · 🔥 Drop-set na última (M2–M3)',60),
       ex('in10','Abdução de quadril','Máquina','Glúteos',3,'15','Pausa de 1s aberto',45),
     ]},
     { label:'🔙 Costas B · remada', ex:[
@@ -646,7 +646,7 @@ function renderHome(){
   const wid=widFor(todayStr(),dow);
   const hol=HOLIDAYS[todayStr()];
   document.getElementById('homeWeek').textContent = w.label + ' · ' + noEmoji(w.sub);
-  document.getElementById('homeCardio').textContent = ph==='block' ? 'Endurance de hoje: '+noEmoji(CARDIO[dow]) : (ph==='post' ? 'Bloco 1 encerrado · aguarde o próximo ciclo' : 'Bloco começa na segunda, 21/12 · S1 com carga manual');
+  document.getElementById('homeCardio').textContent = ph==='block' ? 'Endurance de hoje: '+noEmoji(CARDIO[dow]) : (ph==='post' ? 'Bloco 1 encerrado · aguarde o próximo ciclo' : 'Bloco começa na segunda, 21/12 · M1 com carga manual');
   if(!wid&&(ph==='trip'||ph==='trans'||ph==='pre')){
     document.getElementById('homeSub').textContent = ph==='trip' ? noEmoji(TRIP.label)+' · boa viagem!' : (ph==='trans' ? TRANSITION.label : 'Descanso antes do bloco');
     document.getElementById('startBtn').style.display='none';
