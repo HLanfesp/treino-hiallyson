@@ -321,8 +321,8 @@ const MONTH = {
   calStart: '2026-12-07',   // o calendário mostra a transição e a viagem antes do bloco
   weeks: [
     { key:'M1', label:'M1 · 21–27/Dez', sub:'Adaptação · carga manual', mode:'manual', rir:'RIR 2–3 · sem técnicas', start:'2026-12-21', end:'2026-12-27' },
-    { key:'M2', label:'M2 · 28/Dez–03/Jan', sub:'Volume +2,5% · técnicas 🔥', mode:'progress', factor:1.025, rir:'RIR 1–2 · drop/rest-pause na última', start:'2026-12-28', end:'2027-01-03' },
-    { key:'M3', label:'M3 · 04–10/Jan', sub:'Choque +5% · técnicas 🔥', mode:'progress', factor:1.05, rir:'RIR 0–1 · última série até a falha', start:'2027-01-04', end:'2027-01-10' },
+    { key:'M2', label:'M2 · 28/Dez–03/Jan', sub:'Volume +2,5% · técnicas 🔥', mode:'progress', factor:1.025, rir:'RIR 1–2 · drop/rest-pause só nos isoladores, na última', start:'2026-12-28', end:'2027-01-03' },
+    { key:'M3', label:'M3 · 04–10/Jan', sub:'Choque +5% · técnicas 🔥', mode:'progress', factor:1.05, rir:'Compostos RIR 1 · isoladores: última série até a falha', start:'2027-01-04', end:'2027-01-10' },
     { key:'M4', label:'M4 · 11–17/Jan', sub:'DELOAD · −40% séries · −20% carga', mode:'deload', factor:0.8, rir:'RIR 3–4 · sem técnicas', start:'2027-01-11', end:'2027-01-17', deload:true }
   ]
 };
@@ -368,11 +368,11 @@ const CARDIO = {
 const PLAN = {
   d1:{ name:'Peito A & Tríceps', muscles:'Peito ⭐ · Ombro lateral ⭐ · Tríceps', color:'d1', blocks:[
     { label:'💪 Peito · principal', ex:[
-      ex('ps1','Supino reto com barra','Barra','Peito',4,'6–8','Aqueça: 2 séries leves (50% e 70%) · pausa de 1s no peito · ⏸️ Rest-pause na última (M2–M3)',120),
+      ex('ps1','Supino reto com barra','Barra','Peito',4,'6–8','Aqueça: 2 séries leves (50% e 70%) · pausa de 1s no peito · sem falha (RIR 1–3)',120),
     ]},
     { label:'🔗 Biset peito · halteres (mesmo banco 30°)', ex:[
       ex('ps3','A · Supino inclinado com halteres','Halteres','Peito',3,'8–10','Desça até alongar o peito, sem travar no topo',0),
-      ex('ps4','B · Crucifixo inclinado com halteres','Halteres','Peito',3,'12','Mesmo banco · cotovelos levemente flexionados',75),
+      ex('ps4','B · Crucifixo inclinado com halteres','Halteres','Peito',3,'12','Mesmo banco · cotovelos levemente flexionados · ⏸️ Rest-pause na última (M2–M3)',75),
     ]},
     { label:'🔗 Biset peito · polia (crossover)', ex:[
       ex('cruz','A · Crossover na polia alta','Cabo','Peito',3,'12–15','Cruze as mãos na frente e segure 1s',0),
@@ -387,15 +387,17 @@ const PLAN = {
     ]}
   ]},
   d2:{ name:'Pernas A · Quadríceps', muscles:'Quadríceps · Panturrilha · Core', color:'d2', blocks:[
+    { label:'⚡ Potência', ex:[
+      ex('salto','Salto vertical','Peso corporal','Potência',3,'5','Depois do aquecimento · agacha 1/4 e sobe o mais alto que puder · aterrissa macio, joelho alinhado · parou de sair explosivo, encerra a série · se tiver caixote baixo, pode saltar nele · alternativa: kettlebell swing 3×8 (quadril empurra, braços só guiam) · sem drop-set e sem falha',75),
+    ]},
     { label:'🦵 Quadríceps · principal', ex:[
-      ex('in1','Agachamento livre','Barra','Quadríceps',4,'6–8','Aqueça: 10 min de mobilidade + 2 séries leves · descida em 2s · nunca até a falha na M1',120),
+      ex('in1','Agachamento livre','Barra','Quadríceps',4,'6–8','Aqueça: 10 min de mobilidade + 2 séries leves · descida em 2s · nunca até a falha',120),
     ]},
     { label:'🦵 Quadríceps · máquina', ex:[
       ex('in3','Leg press 45°','Máquina','Quadríceps',3,'10–12','Pés na largura dos ombros · não trave o joelho no topo',90),
     ]},
-    { label:'🔗 Biset quadríceps · halteres', ex:[
-      ex('bulg','A · Agachamento búlgaro','Halteres','Quadríceps',3,'10','Cada perna · carga = cada halter · joelho alinhado com o 2º dedo',0),
-      ex('goblet','B · Agachamento goblet','Halter','Quadríceps',3,'12','Halter junto ao peito · desça fundo',75),
+    { label:'🦵 Quadríceps · halter', ex:[
+      ex('goblet','Agachamento goblet','Halter','Quadríceps',3,'12','Halter junto ao peito · desça fundo',75),
     ]},
     { label:'🦵 Quadríceps · finalizador', ex:[
       ex('in5','Cadeira extensora','Máquina','Quadríceps',3,'12–15','Segure 1s em cima · 🔥 Drop-set na última (M2–M3)',60),
@@ -410,11 +412,11 @@ const PLAN = {
   ]},
   d3:{ name:'Costas A & Bíceps', muscles:'Costas ⭐ · Ombro posterior ⭐ · Bíceps', color:'d3', blocks:[
     { label:'🔙 Costas · principal', ex:[
-      ex('pl1','Puxada frontal','Máquina','Costas',4,'6–8','Aqueça: 2 séries leves · peito alto, cotovelo para o bolso · meta do bloco: voltar aos 66 kg · 🔥 Drop-set na última (M2–M3)',120),
+      ex('pl1','Puxada frontal','Máquina','Costas',4,'6–8','Aqueça: 2 séries leves · peito alto, cotovelo para o bolso · meta do bloco: voltar aos 66 kg · sem falha (RIR 1–3)',120),
     ]},
     { label:'🔗 Biset costas · polia alta', ex:[
       ex('puxn','A · Puxada pegada neutra fechada','Máquina','Costas',3,'10–12','',0),
-      ex('pl5','B · Pullover na polia','Cabo','Costas',3,'12','Braços quase estendidos · imita a puxada do crawl',75),
+      ex('pl5','B · Pullover na polia','Cabo','Costas',3,'12','Braços quase estendidos · imita a puxada do crawl · 🔥 Drop-set na última (M2–M3)',75),
     ]},
     { label:'🔙 Costas · remada', ex:[
       ex('pl3','Remada baixa no cabo','Cabo','Costas',4,'8–10','Tronco fixo · segure 1s com as escápulas juntas',90),
@@ -459,6 +461,9 @@ const PLAN = {
     ]},
     { label:'🍑 Glúteos', ex:[
       ex('hip','Elevação pélvica (hip thrust)','Barra','Glúteos',3,'10','Segure 1s em cima · queixo para baixo',90),
+    ]},
+    { label:'🦵 Quadríceps · 2º estímulo da semana', ex:[
+      ex('bulg','Agachamento búlgaro','Halteres','Quadríceps',3,'10','Cada perna · carga = cada halter · joelho alinhado com o 2º dedo',90),
     ]},
     { label:'🦵 Posterior e glúteo médio · máquinas', ex:[
       ex('in6','Mesa flexora','Máquina','Posterior',3,'10–12','Excêntrico de 2s · 🔥 Drop-set na última (M2–M3)',60),
@@ -1156,7 +1161,7 @@ resumeRest();
    O GitHub Pages deixa o celular guardar a página por até 10 min e o app na tela de início
    não recarrega sozinho. Ao abrir/voltar ao app, busca a versão publicada (sem cache) e,
    se mudou, recarrega. Não interrompe treino em andamento. */
-const APP_VERSION='2026-12-09a';
+const APP_VERSION='2026-12-16a';
 document.getElementById('appVer').textContent=APP_VERSION;
 async function checkUpdate(){
   if(state.screen==='Workout')return;
