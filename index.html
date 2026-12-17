@@ -651,7 +651,10 @@ function renderHome(){
   const wid=widFor(todayStr(),dow);
   const hol=HOLIDAYS[todayStr()];
   document.getElementById('homeWeek').textContent = w.label + ' · ' + noEmoji(w.sub);
-  document.getElementById('homeCardio').textContent = ph==='block' ? 'Endurance de hoje: '+noEmoji(CARDIO[dow]) : (ph==='post' ? 'Bloco 1 encerrado · aguarde o próximo ciclo' : 'Bloco começa na segunda, 21/12 · M1 com carga manual');
+  // Endurance fora do app (16/12): a agenda de natação, bike e corrida é a do Garmin.
+  const hc=document.getElementById('homeCardio');
+  hc.textContent = ph==='block' ? '' : (ph==='post' ? 'Bloco 1 encerrado · aguarde o próximo ciclo' : 'Bloco começa na segunda, 21/12 · M1 com carga manual');
+  hc.style.display = hc.textContent ? '' : 'none';
   if(!wid&&(ph==='trip'||ph==='trans'||ph==='pre')){
     document.getElementById('homeSub').textContent = ph==='trip' ? noEmoji(TRIP.label)+' · boa viagem!' : (ph==='trans' ? TRANSITION.label : 'Descanso antes do bloco');
     document.getElementById('startBtn').style.display='none';
@@ -756,7 +759,7 @@ function openToday(){state.preview=false;
   if(ph==='trans'&&tw){startWorkout(tw);return;}
   if(ph!=='block'){show('Home');toast(ph==='trip'?'Viagem: sem treino':(ph==='post'?'Bloco 1 encerrado':'O bloco começa em 21/12 · hoje é livre'));return;}
   const wid=SCHEDULE[new Date().getDay()];
-  if(!wid){show('Home');toast('Fim de semana: '+noEmoji(CARDIO[new Date().getDay()]));return;}
+  if(!wid){show('Home');toast('Fim de semana: sem musculação');return;}
   startWorkout(wid);
 }
 function weekOfDate(ds){const w=MONTH.weeks.find(w=>ds>=w.start&&ds<=w.end);return w?w.key:state.week;}
@@ -783,8 +786,7 @@ function renderWorkout(){
   const wid=state.workoutId, P=PLAN[wid], w=weekObj(state.session.weekKey)||weekObj(currentWeekKey());
   document.getElementById('wDay').textContent=(state.preview?'Visualização · '+state.session.date.split('-').reverse().slice(0,2).join('/')+' · ':'')+dayName(wid)+' · '+(P.trans?'RIR 3 · sem falha':w.rir);
   document.getElementById('wTitle').textContent=P.name;
-  const _dow=new Date(state.session.date+'T12:00:00').getDay();
-  document.getElementById('wMuscles').textContent=noEmoji(P.muscles)+(P.trans?' · '+noEmoji(P.cardio):(CARDIO[_dow]?' · '+noEmoji(CARDIO[_dow]):''));
+  document.getElementById('wMuscles').textContent=noEmoji(P.muscles)+(P.trans?' · '+noEmoji(P.cardio):'');
   document.getElementById('wWeek').textContent=P.trans?TRANSITION.label+' · pós-prova':w.label+' · '+noEmoji(w.sub);
   document.getElementById('wHero').style.background=`linear-gradient(135deg, var(--${P.color}), var(--primary-dark))`;
   // Na visualização (dia tocado no calendário), permite trocar: fazer este treino hoje.
@@ -1161,7 +1163,7 @@ resumeRest();
    O GitHub Pages deixa o celular guardar a página por até 10 min e o app na tela de início
    não recarrega sozinho. Ao abrir/voltar ao app, busca a versão publicada (sem cache) e,
    se mudou, recarrega. Não interrompe treino em andamento. */
-const APP_VERSION='2026-12-16a';
+const APP_VERSION='2026-12-17a';
 document.getElementById('appVer').textContent=APP_VERSION;
 async function checkUpdate(){
   if(state.screen==='Workout')return;
