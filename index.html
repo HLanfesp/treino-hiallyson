@@ -346,6 +346,9 @@ const START_KG = {
   in2:40, hip:60, in6:30, in10:36, pl2:35, pl4:22, pullh:20
 };
 
+// Ajuste do domingo: vale no lugar da conta média da M1 × fator (que cai quando há séries leves de aquecimento).
+const WEEK_KG = { M2:{ pl1:59, pl3:59, puxn:52, pl5:23, hip:60 } };
+
 /* ---------- SCHEDULE: seg..sex = d1..d5 · sábado e domingo = endurance leve ---------- */
 const SCHEDULE = { 1:'d1', 2:'d2', 3:'d3', 4:'d4', 5:'d5' };
 const OPTIONAL_DAYS = [];
@@ -625,6 +628,7 @@ function suggestKg(exId,wk){
   const w=weekObj(wk);
   if(!w) return null;
   if(w.mode==='manual') return START_KG[exId]!=null ? START_KG[exId] : null;
+  if(WEEK_KG[wk] && WEEK_KG[wk][exId]!=null) return WEEK_KG[wk][exId];
   let base=baselineAvg(exId);
   if(base==null) base=START_KG[exId]!=null ? START_KG[exId] : null;
   if(base==null) return null;
@@ -1163,7 +1167,7 @@ resumeRest();
    O GitHub Pages deixa o celular guardar a página por até 10 min e o app na tela de início
    não recarrega sozinho. Ao abrir/voltar ao app, busca a versão publicada (sem cache) e,
    se mudou, recarrega. Não interrompe treino em andamento. */
-const APP_VERSION='2026-12-17a';
+const APP_VERSION='2026-12-27a';
 document.getElementById('appVer').textContent=APP_VERSION;
 async function checkUpdate(){
   if(state.screen==='Workout')return;
